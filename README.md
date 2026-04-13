@@ -73,7 +73,7 @@ Oppure direttamente:
 
 ## Screenshot
 
-*(in arrivo)*
+![WhisperGUI](screenshots/gui.jpg)
 
 ---
 
