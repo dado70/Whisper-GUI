@@ -4,6 +4,14 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 
 ---
 
+## [1.0.1] - 2026-04-13
+
+### Fix
+
+- `install_whispergui.sh`: `run.sh` ora usa `/usr/bin/python3` (python3 di sistema) invece del python3 del venv, risolvendo il `ModuleNotFoundError: No module named 'gi'` (PyGObject è un pacchetto di sistema, non installabile nel venv)
+
+---
+
 ## [1.0.0] - 2025-02-20
 
 ### Prima versione pubblica

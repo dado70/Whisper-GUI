@@ -103,8 +103,9 @@ export VIRTUAL_ENV="$VENV_DIR"
 export GDK_BACKEND=x11
 export PYTHONUNBUFFERED=1
 
-# Lancia la GUI
-exec python3 "$INSTALL_DIR/whisper_gui.py" "\$@"
+# Usa il python3 di sistema (necessario per PyGObject/GTK)
+# Il venv è nel PATH solo per il binario whisper
+exec /usr/bin/python3 "$INSTALL_DIR/whisper_gui.py" "\$@"
 RUNEOF
 
 chmod +x "$INSTALL_DIR/run.sh"
