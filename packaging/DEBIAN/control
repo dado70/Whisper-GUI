@@ -1,0 +1,12 @@
+Package: whispergui
+Version: 1.0.1
+Architecture: all
+Maintainer: Alessandro Scapuzzi <dado70@github.com>
+Depends: python3, python3-gi, gir1.2-gtk-3.0, ffmpeg, python3-pip, python3-venv
+Description: Interfaccia grafica per OpenAI Whisper su Linux
+ WhisperGUI permette di trascrivere file audio e video in testo
+ utilizzando OpenAI Whisper tramite un'interfaccia grafica GTK3.
+ Supporta file audio (mp3, wav, flac, m4a, ogg, opus, aac, wma)
+ e video (mp4, mkv, avi, mov, webm, ecc.) con estrazione automatica
+ dell'audio via ffmpeg. Funziona interamente in modalità CPU.
+Homepage: https://github.com/dado70/Whisper-GUI

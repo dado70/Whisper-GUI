@@ -1,0 +1,5 @@
+#!/bin/bash
+set -e
+echo "Rimozione WhisperGUI..."
+echo "Nota: il venv in ~/.local/share/whispergui/.spaziowhisper NON viene rimosso."
+echo "Per rimuoverlo: rm -rf ~/.local/share/whispergui"

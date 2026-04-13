@@ -25,3 +25,6 @@ Thumbs.db
 
 # Log
 *.log
+
+# Pacchetti .deb generati (build artifacts)
+*.deb

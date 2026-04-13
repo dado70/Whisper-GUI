@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=WhisperGUI
+GenericName=Trascrittore Audio/Video
+Comment=Trascrivi file audio e video in testo con OpenAI Whisper
+Exec=/usr/bin/whispergui
+Icon=audio-input-microphone
+Terminal=false
+Categories=AudioVideo;Audio;Utility;
+Keywords=whisper;trascrizione;audio;video;testo;speech;sottotitoli;
+StartupNotify=true
+StartupWMClass=whisper_gui

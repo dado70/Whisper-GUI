@@ -1,0 +1,5 @@
+#!/bin/bash
+set -e
+echo "WhisperGUI installato in /usr/share/whispergui/"
+echo "Al primo avvio verrà creato automaticamente il venv con openai-whisper."
+echo "Avvia con: whispergui"

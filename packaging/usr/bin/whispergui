@@ -1,0 +1,28 @@
+#!/bin/bash
+# WhisperGUI launcher — Alessandro (dado70) Scapuzzi — GPL v3.0
+
+VENV_DIR="$HOME/.local/share/whispergui/.spaziowhisper"
+
+# ── Prima esecuzione: crea il venv e installa openai-whisper ──────────────
+if [ ! -f "$VENV_DIR/bin/whisper" ]; then
+    echo "WhisperGUI — Prima esecuzione: installazione di openai-whisper..."
+    echo "(può richiedere alcuni minuti)"
+    mkdir -p "$HOME/.local/share/whispergui"
+    python3 -m venv "$VENV_DIR"
+    "$VENV_DIR/bin/pip" install --upgrade pip --quiet
+    echo "  → PyTorch CPU..."
+    "$VENV_DIR/bin/pip" install torch torchvision torchaudio \
+        --index-url https://download.pytorch.org/whl/cpu --quiet
+    echo "  → openai-whisper..."
+    "$VENV_DIR/bin/pip" install openai-whisper --quiet
+    echo "  Installazione completata."
+fi
+
+# ── Lancia la GUI ─────────────────────────────────────────────────────────
+export DISPLAY="${DISPLAY:-:0}"
+export PATH="$VENV_DIR/bin:$PATH"
+export VIRTUAL_ENV="$VENV_DIR"
+export GDK_BACKEND=x11
+export PYTHONUNBUFFERED=1
+
+exec /usr/bin/python3 /usr/share/whispergui/whisper_gui.py "$@"
