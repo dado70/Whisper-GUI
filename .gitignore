@@ -1,0 +1,27 @@
+# Ambiente virtuale Python
+.spaziowhisper/
+venv/
+.venv/
+env/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# File temporanei di trascrizione
+_tmp_*_audio.mp3
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Log
+*.log
