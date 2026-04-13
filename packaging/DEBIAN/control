@@ -1,5 +1,5 @@
 Package: whispergui
-Version: 1.0.1
+Version: 1.0.2
 Architecture: all
 Maintainer: Alessandro Scapuzzi <dado70@github.com>
 Depends: python3, python3-gi, gir1.2-gtk-3.0, ffmpeg, python3-pip, python3-venv

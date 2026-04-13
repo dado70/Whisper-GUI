@@ -4,6 +4,14 @@ Tutte le modifiche significative a questo progetto sono documentate in questo fi
 
 ---
 
+## [1.0.2] - 2026-04-13
+
+### Fix
+
+- Launcher `.deb`: al primo avvio apre automaticamente un terminale per l'installazione di openai-whisper e PyTorch CPU, risolvendo il problema di avvio silenzioso dal menu di Cinnamon
+
+---
+
 ## [1.0.1] - 2026-04-13
 
 ### Fix

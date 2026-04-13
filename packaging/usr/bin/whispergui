@@ -2,20 +2,39 @@
 # WhisperGUI launcher — Alessandro (dado70) Scapuzzi — GPL v3.0
 
 VENV_DIR="$HOME/.local/share/whispergui/.spaziowhisper"
+INSTALL_SCRIPT="/tmp/whispergui_first_install.sh"
 
-# ── Prima esecuzione: crea il venv e installa openai-whisper ──────────────
+# ── Prima esecuzione: apre un terminale per l'installazione ──────────────
 if [ ! -f "$VENV_DIR/bin/whisper" ]; then
-    echo "WhisperGUI — Prima esecuzione: installazione di openai-whisper..."
-    echo "(può richiedere alcuni minuti)"
-    mkdir -p "$HOME/.local/share/whispergui"
-    python3 -m venv "$VENV_DIR"
-    "$VENV_DIR/bin/pip" install --upgrade pip --quiet
-    echo "  → PyTorch CPU..."
-    "$VENV_DIR/bin/pip" install torch torchvision torchaudio \
-        --index-url https://download.pytorch.org/whl/cpu --quiet
-    echo "  → openai-whisper..."
-    "$VENV_DIR/bin/pip" install openai-whisper --quiet
-    echo "  Installazione completata."
+
+    cat > "$INSTALL_SCRIPT" << INSTALLEOF
+#!/bin/bash
+echo "╔══════════════════════════════════════════╗"
+echo "║  WhisperGUI — Prima installazione        ║"
+echo "╚══════════════════════════════════════════╝"
+echo ""
+echo "Installazione di openai-whisper e PyTorch CPU..."
+echo "(può richiedere alcuni minuti, attendere)"
+echo ""
+mkdir -p "$HOME/.local/share/whispergui"
+python3 -m venv "$VENV_DIR"
+"$VENV_DIR/bin/pip" install --upgrade pip
+echo ""
+echo "→ PyTorch CPU..."
+"$VENV_DIR/bin/pip" install torch torchvision torchaudio \
+    --index-url https://download.pytorch.org/whl/cpu
+echo ""
+echo "→ openai-whisper..."
+"$VENV_DIR/bin/pip" install openai-whisper
+echo ""
+echo "✓ Installazione completata!"
+echo "Puoi chiudere questa finestra e avviare WhisperGUI dal menu."
+read -p "Premi INVIO per chiudere..."
+INSTALLEOF
+
+    chmod +x "$INSTALL_SCRIPT"
+    x-terminal-emulator -e "$INSTALL_SCRIPT"
+    exit 0
 fi
 
 # ── Lancia la GUI ─────────────────────────────────────────────────────────
