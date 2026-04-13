@@ -77,14 +77,36 @@ Oppure direttamente:
 
 ---
 
+## Disinstallazione
+
+```bash
+cd Whisper-GUI
+./uninstall_whispergui.sh
+```
+
+Lo script rimuove:
+- `~/.local/share/whispergui/` — applicazione + venv con openai-whisper e PyTorch
+- `~/.local/bin/whispergui` — il launcher
+
+I pacchetti di sistema (`ffmpeg`, `python3-gi`) **non** vengono rimossi perché potrebbero essere usati da altri programmi. Per rimuoverli manualmente:
+
+```bash
+sudo apt remove ffmpeg python3-gi
+```
+
+---
+
 ## Struttura del progetto
 
 ```
 Whisper-GUI/
-├── whisper_gui.py          # Applicazione principale (GTK3 + Whisper)
-├── install_whispergui.sh   # Script di installazione automatica
-├── CHANGELOG.md            # Cronologia delle versioni
-└── README.md               # Questo file
+├── whisper_gui.py            # Applicazione principale (GTK3 + Whisper)
+├── install_whispergui.sh     # Script di installazione automatica
+├── uninstall_whispergui.sh   # Script di disinstallazione
+├── screenshots/
+│   └── gui.jpg               # Screenshot interfaccia
+├── CHANGELOG.md              # Cronologia delle versioni
+└── README.md                 # Questo file
 ```
 
 ---
